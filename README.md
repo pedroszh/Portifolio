@@ -28,3 +28,12 @@ npm run build
 4. **Linha de chegada** — avatar cartoon no pódio, e-mail e redes.
 
 Componentes em `src/components/` (`hero/`, `skills/`, `projects/`, `contact/`, `ui/`).
+
+## Publicação
+
+O site está no **Cloudflare Pages** em https://pedroszh.pages.dev, ligado a este repositório.
+Cada `git push` na branch `main` gera um novo deploy sozinho.
+
+- Comando de build: `npm run build` (export estático, `output: "export"` em `next.config.ts`)
+- Pasta publicada: `out`
+- Node: versão em `.node-version`
