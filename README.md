@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio — Pedro Henrique
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Framer Motion · Lucide · three.js
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde editar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| O quê | Arquivo |
+| --- | --- |
+| Nome, cargo, frase, e-mail e redes | `src/data/profile.ts` |
+| Skills (adesivos de patrocínio, logos do simple-icons) | `src/data/skills.ts` |
+| Projetos da pista do McQueen | `src/data/projects.ts` (imagens em `public/images/projects/`) |
+| Avatar cartoon (contato) | `public/images/avatar.webp` (original em `design-src/`) |
+| Foto recortada da abertura | `public/images/pedro-cutout.webp` (original em `design-src/`) |
+| Giro 360° (ficha de piloto pequena na abertura) | `public/videos/avatar-turntable.mp4`. Sem o vídeo, o cartoon gira em CSS 3D |
+| Modelo 3D do carro | `public/models/mcqueen/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Seções
 
-## Learn More
+1. **Largada** — as cinco luzes acendem e apagam e o nome arranca; raio vermelho atrás da foto, ficha de piloto (giro 360°) ao lado do texto e zebra da pista.
+2. **Stack** — cada skill é um adesivo de patrocínio com o logo dentro de um pneu (gira no hover).
+3. **A pista dos projetos** — o McQueen 3D percorre a pista conforme a rolagem; cada card acende quando o carro passa.
+4. **Linha de chegada** — avatar cartoon no pódio, e-mail e redes.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Componentes em `src/components/` (`hero/`, `skills/`, `projects/`, `contact/`, `ui/`).

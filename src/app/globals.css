@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0e0e0e;
+  --color-paper: #e9e8e4;
+  --color-bone: #f3f2ee;
+  --color-signal: #e11d24;
+  --color-asphalt: #151515;
+
+  --font-sans: var(--ff-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--ff-archivo), "Arial Black", sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+/* ---------- Superfícies de papel ---------- */
+.paper {
+  background-color: var(--color-bone);
+  background-image: url("/textures/paper.jpg");
+  background-size: 1400px;
+}
+.paper-dark {
+  background-color: var(--color-ink);
+  background-image: url("/textures/paper-dark.jpg");
+  background-size: 1400px;
+  color: var(--color-bone);
+}
+
+/* Grão de scanner sobre a página inteira */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Tipografia ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+.display-wide {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/* ---------- Cards da pista ---------- */
+.track-card {
+  transition:
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.9s ease;
+  filter: grayscale(1) brightness(0.22) contrast(1.1);
+  opacity: 0.55;
+  transform: translateY(18px) rotate(var(--tilt, 0deg));
+}
+.track-card[data-lit="true"] {
+  filter: none;
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt, 0deg));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04),
+    0 30px 80px -20px rgb(255 214 150 / 0.35);
+}
+.track-card .flash {
+  opacity: 0;
+}
+.track-card[data-lit="true"] .flash {
+  animation: flash 0.9s ease-out;
+}
+@keyframes flash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@keyframes blink {
+  50% { opacity: 0.15; }
+}
+@keyframes nudge {
+  50% { transform: translateY(4px); }
+}
+
+/* ---------- Pista ---------- */
+/* bandeira quadriculada (cor = currentColor) */
+.checker {
+  background-image: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0);
+  background-size: var(--cell, 28px) var(--cell, 28px);
+}
+/* zebra (kerb) vermelha e branca */
+.kerb {
+  background: repeating-linear-gradient(-60deg, var(--color-signal) 0 26px, var(--color-bone) 26px 52px);
+}
+/* linhas de velocidade passando ao fundo */
+.streak {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 70%, transparent);
+  animation: streak var(--dur, 2s) linear var(--delay, 0s) infinite;
+  transform: translateX(110vw);
+}
+@keyframes streak {
+  from { transform: translateX(110vw); }
+  to { transform: translateX(-40vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .streak { animation: none; opacity: 0; }
 }
